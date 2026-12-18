@@ -15,11 +15,25 @@ server.listen(2802, () => {
 
 // how to use query params
 
-server.get("/name", (req, res) => {
-    console.log(req.query)
-    console.log(req.params)
-    res.send({
-        "name": "Akshat Vedant"
-    })
-    // res.send(`${req.query}`)
-}) 
+// server.get("/name", (req, res) => {
+//     console.log(req.query)
+//     console.log(req.params)
+//     res.send({
+//         "name": "Akshat Vedant"
+//     })
+//     // res.send(`${req.query}`)
+// }) 
+
+server.use("/user", (req, res, next) => {
+    // the callback is the request handler
+    // res.send("Sending the response back")
+    // If no response is sent server gives a timeout after sometime
+    // So we have to send the response back
+    next()
+
+}, (req, res) => {
+    // there can be multiple route handlers inside the method that we use
+    // express gives us another parameter called next if we want to call the second request handler
+    res.send("Response 2")
+
+})
