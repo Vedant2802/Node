@@ -8,8 +8,11 @@ server.listen(2802, () => {
     console.log("Listening on 2802")
 })
 
-
-//  Request handler
+server.get("/user" , (req , res)=>{
+    res.send("User get request")
+    throw new Error("Error")
+})
+//  Request handlerL
 
 // app.use("/hello" , (req, res) => {
 //     res.send("hello , hello , hello")`
@@ -44,7 +47,15 @@ server.listen(2802, () => {
 
 // })
 
-server.get("/user", userAuth, (req, res) => {
-    // res.send("Request send successfully")
-    // console.log("request sent successfully")
+// server.get("/user", userAuth, (req, res) => {
+//     // res.send("Request send successfully")
+//     // console.log("request sent successfully")
+// })
+
+// Basic error handling at the end of the file
+
+server.use("/", (err, req, res , next) => {
+    if (err) {
+        res.status(500).send("error found")
+    }
 })
