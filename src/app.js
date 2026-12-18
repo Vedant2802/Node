@@ -2,6 +2,8 @@ const express = require("express")
 
 const server = express()
 
+const { userAuth } = require("./middlewares/auth.js")
+
 server.listen(2802, () => {
     console.log("Listening on 2802")
 })
@@ -24,16 +26,25 @@ server.listen(2802, () => {
 //     // res.send(`${req.query}`)
 // }) 
 
-server.use("/user", (req, res, next) => {
-    // the callback is the request handler
-    // res.send("Sending the response back")
-    // If no response is sent server gives a timeout after sometime
-    // So we have to send the response back
-    next()
+// server.use("/user", (req, res, next) => {
+//     // the callback is the request handler
+//     // res.send("Sending the response back")
+//     // If no response is sent server gives a timeout after sometime
+//     // So we have to send the response back
+//     next()
 
-}, (req, res) => {
-    // there can be multiple route handlers inside the method that we use
-    // express gives us another parameter called next if we want to call the second request handler
-    res.send("Response 2")
+// }, (req, res) => {
+//     // there can be multiple route handlers inside the method that we use
+//     // express gives us another parameter called next if we want to call the second request handler
+//     res.send("Response 2")
 
+// })
+
+// server.use("/user", userAuth, () => {
+
+// })
+
+server.get("/user", userAuth, (req, res) => {
+    // res.send("Request send successfully")
+    // console.log("request sent successfully")
 })
